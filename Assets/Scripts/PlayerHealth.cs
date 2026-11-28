@@ -18,8 +18,6 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f;
-
         health = maxHealth;
 
         healthBar.maxValue = maxHealth;
