@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     public Transform firePoint;
 
     public float fireRate = 4f;
+    public int damage = 1;
 
     private float nextFire = 0f;
     private Rigidbody rb;
@@ -23,6 +24,9 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+            return;
+
         Aim();
 
         if (Time.time >= nextFire)
@@ -76,8 +80,11 @@ public class Player : MonoBehaviour
 
     void Shoot()
     {
-        Instantiate(projectilePrefab,
+        GameObject projectile = Instantiate(
+            projectilePrefab,
             firePoint.position,
             firePoint.rotation);
+
+        projectile.GetComponent<Projectile>().damage = damage;
     }
 }
