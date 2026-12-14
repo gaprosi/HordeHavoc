@@ -79,12 +79,34 @@ public class Player : MonoBehaviour
     }
 
     void Shoot()
+{
+    Ray ray = Camera.main.ScreenPointToRay(
+        Input.mousePosition);
+
+    Plane plane = new Plane(
+        Vector3.up, firePoint.position);
+
+    float distance;
+
+    if (plane.Raycast(ray, out distance))
     {
+        Vector3 mousePos = ray.GetPoint(distance);
+
+        Vector3 direction = mousePos - firePoint.position;
+        direction.y = 0;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        Quaternion rotation =
+            Quaternion.LookRotation(direction);
+
         GameObject projectile = Instantiate(
             projectilePrefab,
             firePoint.position,
-            firePoint.rotation);
+            rotation);
 
         projectile.GetComponent<Projectile>().damage = damage;
     }
+}
 }

@@ -10,6 +10,9 @@ public class Zombie : MonoBehaviour
     public GameObject xpPrefab;
     public int xpValue = 1;
 
+    public Transform zombieVisual;
+    public float rotationSpeed = 10f;
+
     private Transform player;
     private Rigidbody rb;
     private bool dead = false;
@@ -32,6 +35,18 @@ public class Zombie : MonoBehaviour
         direction = direction.normalized;
 
         rb.velocity = direction * speed;
+
+        if (zombieVisual != null &&
+            direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation =
+                Quaternion.LookRotation(direction);
+
+            zombieVisual.rotation = Quaternion.Slerp(
+                zombieVisual.rotation,
+                targetRotation,
+                rotationSpeed * Time.fixedDeltaTime);
+        }
     }
 
     public void TakeDamage(int damage)
